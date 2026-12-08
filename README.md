@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> 本仓库的 `liaocl` 分支是基于上游 [gedoor/legado](https://github.com/gedoor/legado) 的自定义修改分支，不是官方发布版本。与上游的差异见下方「[相较上游的修改](#相较上游的修改)」。
+> 本仓库的 `liaocl` 分支是基于上游 [LegadoTeam/legado](https://github.com/LegadoTeam/legado) 的自定义修改分支，不是官方发布版本。与上游的差异见下方「[相较上游的修改](#相较上游的修改)」。
 >
 > 本分支会不定时同步上游提交，同步后清单可能与实际代码短暂不一致；以代码和提交记录为准。
 >
@@ -57,10 +57,6 @@ Legado 是一款免费的 Android 平台开源小说阅读器。
 ## 隐私
 
 应用没有服务端，不收集用户信息；书源、WebDAV 同步与更新检查都直接访问用户指定的服务，不做崩溃或性能数据上报。详见 [`privacyPolicy.md`](app/src/main/assets/privacyPolicy.md)。
-
-# Sponsor
-
-> 感谢 [PiPio 中转站](https://pipio.io/offer/miaogongzi) 对项目的赞助支持。
 
 # Grateful-感谢 [![](https://img.shields.io/badge/-Grateful-F5F5F5.svg)](#Grateful-感谢-)
 > * org.jsoup:jsoup

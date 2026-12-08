@@ -234,16 +234,16 @@ app/src/main/java/io/legado/app/
 
 ## 分支策略
 
-- `origin` 指向个人 fork：`https://github.com/liaochuan/legado.git`；未配置 `upstream` 远端，同步上游通过 GitHub 的 Sync fork 完成。
+- `origin` 指向个人 fork：`https://github.com/liaochuan/legado.git`；`upstream` 指向 fork 的上游：`https://github.com/LegadoTeam/legado.git`。同步上游可用 GitHub 的 Sync fork，或本地 fetch `upstream` 后快进。
 - `master`：只用于跟 `origin/master`（以及 Sync fork 后的上游）保持同步，不直接在其上开发。
 - `liaocl`：个人开发分支，功能、修复、文档改动都提交到这里，避免在 `master` 上堆积提交后与同步、PR 产生冲突。
 
 日常流程：
 
-1. 同步上游：在 GitHub 执行 Sync fork，然后本地切到 `master`，执行 `git pull --ff-only origin master`。
+1. 同步上游：在 GitHub 执行 Sync fork 后本地切到 `master`，执行 `git pull --ff-only origin master`；也可直接 `git fetch upstream`，在 `master` 上执行 `git merge --ff-only upstream/master`，再 `git push origin master` 更新 fork。
 2. 开发：切回 `liaocl`；需要吸收 `master` 更新时用 `git rebase master`（或 `git merge master`，与团队约定保持一致）。
 3. 推送：首次 `git push -u origin liaocl`，之后 `git push`。
-4. 提 PR：默认只用于个人 fork 内部整理，不向上游 `gedoor/legado` 提 PR（改动多为 AI 辅助开发、未做完整代码审查，避免污染上游）；确需上游化时单独拆分支、逐项审查后再提。
+4. 提 PR：默认只用于个人 fork 内部整理，不向上游 `LegadoTeam/legado` 提 PR（改动多为 AI 辅助开发、未做完整代码审查，避免污染上游）；确需上游化时单独拆分支、逐项审查后再提。
 5. 提 PR 前确认 `liaocl` 与 `master` 的差异只包含本次改动；不要 force-push 公共分支，改写已推送历史前先征得同意。
 
 ### 自定义修改清单
